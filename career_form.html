@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block title %}Career Assessment - AI Career Guidance{% endblock %}
+
+{% block content %}
+<section class="career-form-section py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Header -->
+                <div class="text-center mb-5 animate__animated animate__fadeInDown">
+                    <h1 class="display-4 fw-bold mb-3">Career Assessment Form</h1>
+                    <p class="lead text-muted">
+                        Tell us about yourself and let our AI find your perfect career match
+                    </p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container mb-5">
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" id="formProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="text-center mt-2">
+                        <small class="text-muted">
+                            <span id="progressText">0% Complete</span>
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Main Form -->
+                <div class="card shadow-lg border-0 animate__animated animate__fadeInUp">
+                    <div class="card-body p-5">
+                        <form id="careerForm" method="POST">
+                            <!-- Career Interest -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-bullseye text-primary me-2"></i>
+                                    Career Interest
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="query" class="form-label fw-semibold">
+                                        What career field interests you? 
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" 
+                                           class="form-control form-control-lg" 
+                                           id="query" 
+                                           name="query"
+                                           placeholder="e.g., Artificial Intelligence, Software Development, Business Strategy"
+                                           required>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i>
+                                        Enter keywords related to your career interests
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Technical Skills -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-code text-success me-2"></i>
+                                    Technical Skills
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="it_skills" class="form-label fw-semibold">
+                                        IT/Technical Skills
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="it_skills" 
+                                              name="it_skills"
+                                              rows="4"
+                                              placeholder="e.g., Python, Java, Machine Learning, Data Analysis, Cloud Computing, React, Node.js"
+                                              required></textarea>
+                                    <div class="form-text">
+                                        <i class="fas fa-lightbulb"></i>
+                                        Separate multiple skills with commas
+                                    </div>
+                                </div>
+
+                                <!-- Skills Tags (Visual Enhancement) -->
+                                <div class="skills-tags mb-3" id="itSkillsTags"></div>
+                            </div>
+
+                            <!-- Soft Skills -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-users text-info me-2"></i>
+                                    Soft Skills
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="soft_skills" class="form-label fw-semibold">
+                                        Soft Skills & Personal Attributes
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="soft_skills" 
+                                              name="soft_skills"
+                                              rows="3"
+                                              placeholder="e.g., Leadership, Communication, Problem-solving, Teamwork, Analytical Thinking"
+                                              required></textarea>
+                                    <div class="form-text">
+                                        <i class="fas fa-lightbulb"></i>
+                                        Include interpersonal and professional skills
+                                    </div>
+                                </div>
+                                
+                                <div class="skills-tags mb-3" id="softSkillsTags"></div>
+                            </div>
+
+                            <!-- Education Background -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-graduation-cap text-warning me-2"></i>
+                                    Education Background
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="education" class="form-label fw-semibold">
+                                        Educational Qualifications
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="education" 
+                                              name="education"
+                                              rows="3"
+                                              placeholder="e.g., Bachelor's in Computer Science, Master's in AI, MBA in Business Management"
+                                              required></textarea>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i>
+                                        Include degree, field of study, and relevant certifications
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work Experience -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-briefcase text-danger me-2"></i>
+                                    Work Experience
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="experience" class="form-label fw-semibold">
+                                        Professional Experience
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="experience" 
+                                              name="experience"
+                                              rows="4"
+                                              placeholder="e.g., 3+ years in software development, worked on ML projects, experience with cloud deployment"
+                                              required></textarea>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i>
+                                        Describe your work experience, projects, and achievements
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-comment-dots text-purple me-2"></i>
+                                    Additional Information
+                                </h4>
+                                <div class="mb-4">
+                                    <label for="description" class="form-label fw-semibold">
+                                        Tell us more about your career goals
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="description" 
+                                              name="description"
+                                              rows="5"
+                                              placeholder="e.g., Passionate about building scalable systems, interested in emerging technologies, want to work in innovative startups"></textarea>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i>
+                                        Share your career aspirations, interests, and preferences
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Number of Recommendations -->
+                            <div class="form-section mb-5">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-sliders-h text-secondary me-2"></i>
+                                    Preferences
+                                </h4>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="top_n" class="form-label fw-semibold">
+                                            Number of Career Recommendations
+                                        </label>
+                                        <select class="form-select form-select-lg" id="top_n" name="top_n">
+                                            <option value="3">Top 3 Careers</option>
+                                            <option value="5" selected>Top 5 Careers</option>
+                                            <option value="10">Top 10 Careers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5 py-3 shadow-lg" id="submitBtn">
+                                    <i class="fas fa-magic me-2"></i>
+                                    <span id="btnText">Get Career Recommendations</span>
+                                    <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+                                </button>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-lock me-1"></i>
+                                        Your data is secure and never shared
+                                    </small>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tips Card -->
+                <div class="card border-info mt-4 animate__animated animate__fadeInUp">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold">
+                            <i class="fas fa-lightbulb text-warning me-2"></i>
+                            Tips for Better Results
+                        </h6>
+                        <ul class="mb-0 text-muted">
+                            <li>Be specific and detailed about your skills and experience</li>
+                            <li>Include both technical and soft skills</li>
+                            <li>Mention relevant projects and achievements</li>
+                            <li>Be honest about your interests and career goals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Form progress tracking
+    function updateProgress() {
+        const fields = $('#careerForm').find('input[required], textarea[required]');
+        let filled = 0;
+        
+        fields.each(function() {
+            if ($(this).val().trim() !== '') {
+                filled++;
+            }
+        });
+        
+        const percentage = Math.round((filled / fields.length) * 100);
+        $('#formProgress').css('width', percentage + '%');
+        $('#progressText').text(percentage + '% Complete');
+    }
+    
+    // Update progress on input
+    $('input, textarea').on('input', updateProgress);
+    
+    // Initial progress
+    updateProgress();
+    
+    // Skills tags visualization
+    function updateSkillsTags(inputId, tagsId) {
+        const skills = $('#' + inputId).val().split(',').map(s => s.trim()).filter(s => s);
+        const tagsContainer = $('#' + tagsId);
+        tagsContainer.empty();
+        
+        skills.forEach(skill => {
+            const tag = $('<span class="badge bg-primary me-2 mb-2 p-2"></span>').text(skill);
+            tagsContainer.append(tag);
+        });
+    }
+    
+    $('#it_skills').on('input', function() {
+        updateSkillsTags('it_skills', 'itSkillsTags');
+    });
+    
+    $('#soft_skills').on('input', function() {
+        updateSkillsTags('soft_skills', 'softSkillsTags');
+    });
+    
+    // Form submission
+    $('#careerForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        // Show loading state
+        $('#submitBtn').prop('disabled', true);
+        $('#btnText').text('Analyzing Your Profile...');
+        $('#btnSpinner').removeClass('d-none');
+        
+        // Get form data
+        const formData = {
+            query: $('#query').val(),
+            it_skills: $('#it_skills').val(),
+            soft_skills: $('#soft_skills').val(),
+            education: $('#education').val(),
+            experience: $('#experience').val(),
+            description: $('#description').val(),
+            top_n: $('#top_n').val()
+        };
+        
+        // Send AJAX request
+        $.ajax({
+            url: '/api/predict',
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                    // Store results in sessionStorage
+                    sessionStorage.setItem('careerResults', JSON.stringify(response));
+                    sessionStorage.setItem('careerInput', JSON.stringify(formData));
+                    
+                    // Redirect to results page
+                    window.location.href = '/results';
+                } else {
+                    showError(response.error || 'An error occurred');
+                }
+            },
+            error: function(xhr) {
+                const error = xhr.responseJSON?.error || 'Network error. Please try again.';
+                showError(error);
+            },
+            complete: function() {
+                // Reset button state
+                $('#submitBtn').prop('disabled', false);
+                $('#btnText').text('Get Career Recommendations');
+                $('#btnSpinner').addClass('d-none');
+            }
+        });
+    });
+    
+    function showError(message) {
+        const alert = `
+            <div class="alert alert-danger alert-dismissible fade show animate__animated animate__shakeX" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <strong>Error:</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+        $('.career-form-section .container').prepend(alert);
+        
+        // Auto dismiss after 5 seconds
+        setTimeout(() => {
+            $('.alert').alert('close');
+        }, 5000);
+        
+        // Scroll to top
+        $('html, body').animate({ scrollTop: 0 }, 500);
+    }
+});
+</script>
+{% endblock %}

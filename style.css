@@ -1,0 +1,626 @@
+/* ===========================
+   AI Career Guidance System
+   Professional Styles
+   =========================== */
+
+:root {
+    --primary: #1e40af;
+    --primary-dark: #1e3a8a;
+    --secondary: #3b82f6;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #0284c7;
+    --light: #eff6ff;
+    --dark: #1e3a8a;
+    --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.bg-gradient-primary {
+    background: var(--gradient-primary);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.5rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero-section {
+    min-height: 100vh;
+    background: var(--gradient-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-section .btn {
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.hero-section .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stat-item h3 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.hero-illustration {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ==================== FEATURE CARDS ==================== */
+.feature-card {
+    background: white;
+    border-radius: 1rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ==================== STEP CARDS ==================== */
+.step-card {
+    transition: var(--transition);
+}
+
+.step-number {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: var(--shadow-lg);
+}
+
+.step-card:hover .step-number {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ==================== CTA SECTION ==================== */
+.cta-section {
+    background: var(--gradient-primary);
+    border-radius: 2rem;
+    margin: 2rem 0;
+    padding: 3rem 2rem !important;
+}
+
+/* ==================== CAREER FORM ==================== */
+.career-form-section {
+    background: linear-gradient(180deg, var(--light) 0%, white 100%);
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+.form-section {
+    padding: 2rem;
+    background: var(--light);
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    transition: var(--transition);
+}
+
+.form-section:hover {
+    background: #f3f4f6;
+    box-shadow: var(--shadow);
+}
+
+.form-control, .form-select {
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.form-control-lg {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 40px;
+}
+
+.skills-tags .badge {
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.progress-container {
+    position: sticky;
+    top: 80px;
+    z-index: 10;
+    background: white;
+    padding: 1rem 0;
+    border-radius: 0.5rem;
+}
+
+/* ==================== RESULTS PAGE ==================== */
+.results-section {
+    background: linear-gradient(180deg, var(--light) 0%, white 100%);
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+.success-icon i {
+    animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes successPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.top-prediction-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 1.5rem;
+}
+
+.top-prediction-card h2 {
+    color: white;
+}
+
+.prediction-badge {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.confidence-meter .progress {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+}
+
+.list-group-item {
+    border: none;
+    border-radius: 0.75rem !important;
+    margin-bottom: 0.75rem;
+    padding: 1.25rem;
+    transition: var(--transition);
+    background: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.list-group-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateX(5px);
+}
+
+.roadmap-section {
+    padding: 1.5rem;
+    background: var(--light);
+    border-radius: 1rem;
+}
+
+.info-box {
+    padding: 1rem;
+    background: var(--light);
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* ==================== DASHBOARD ==================== */
+.dashboard-section {
+    background: var(--light);
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
+.stat-card {
+    transition: var(--transition);
+    border-radius: 1rem;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.bg-primary-soft { background: rgba(79, 70, 229, 0.1); }
+.bg-success-soft { background: rgba(16, 185, 129, 0.1); }
+.bg-warning-soft { background: rgba(245, 158, 11, 0.1); }
+.bg-info-soft { background: rgba(59, 130, 246, 0.1); }
+
+.career-item {
+    transition: var(--transition);
+    cursor: pointer;
+    border-radius: 0.75rem;
+}
+
+.career-item:hover {
+    background: white !important;
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+}
+
+/* ==================== ABOUT PAGE ==================== */
+.about-section {
+    padding-top: 100px;
+    background: linear-gradient(180deg, var(--light) 0%, white 100%);
+}
+
+.text-justify {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.tech-card {
+    transition: var(--transition);
+    border-radius: 1rem;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.tech-card i {
+    transition: var(--transition);
+}
+
+.tech-card:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.feature-item {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    transition: var(--transition);
+}
+
+.feature-item:hover {
+    background: var(--light);
+}
+
+.feature-icon-sm {
+    font-size: 1.5rem;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background: #1f2937;
+    margin-top: 5rem;
+}
+
+.footer a {
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* ==================== UTILITIES ==================== */
+.main-content {
+    padding-top: 70px;
+    min-height: 100vh;
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.btn {
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.card {
+    border-radius: 1rem;
+    border: none;
+    transition: var(--transition);
+}
+
+.card-header {
+    border-radius: 1rem 1rem 0 0 !important;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.text-purple {
+    color: #8b5cf6;
+}
+
+/* ==================== ANIMATIONS ==================== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .hero-section {
+        min-height: auto;
+        padding: 5rem 0;
+    }
+    
+    .stat-item h3 {
+        font-size: 2rem;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .form-section {
+        padding: 1rem;
+    }
+    
+    .feature-card, .step-card, .tech-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .navbar, .footer, .btn, .scroll-indicator {
+        display: none !important;
+    }
+    
+    .main-content {
+        padding-top: 0;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Career Guidance{% endblock %}
+
+{% block content %}
+<section class="dashboard-section py-5">
+    <div class="container-fluid py-5">
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="display-5 fw-bold">System Dashboard</h1>
+                <p class="lead text-muted">Model performance and system statistics</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="stat-card card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Model Accuracy</p>
+                                <h2 class="fw-bold mb-0" id="dashModelAccuracy">--</h2>
+                            </div>
+                            <div class="stat-icon bg-primary-soft">
+                                <i class="fas fa-chart-line text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Total Careers</p>
+                                <h2 class="fw-bold mb-0" id="dashTotalCareers">--</h2>
+                            </div>
+                            <div class="stat-icon bg-success-soft">
+                                <i class="fas fa-briefcase text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Dataset Size</p>
+                                <h2 class="fw-bold mb-0" id="dashDatasetSize">--</h2>
+                            </div>
+                            <div class="stat-icon bg-warning-soft">
+                                <i class="fas fa-database text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Model Type</p>
+                                <h6 class="fw-bold mb-0" id="dashModelType">--</h6>
+                            </div>
+                            <div class="stat-icon bg-info-soft">
+                                <i class="fas fa-robot text-info"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Available Careers -->
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-list-alt text-primary me-2"></i>
+                            Available Career Paths
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="careersList" class="row g-3">
+                            <!-- Career cards will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Info -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-gradient-primary text-white py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-cog me-2"></i>
+                            Model Details
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="modelDetails">
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Project Name</small>
+                                <strong id="projectName">--</strong>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Version</small>
+                                <strong id="projectVersion">--</strong>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Training Date</small>
+                                <strong id="trainingDateDash">--</strong>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Best Model</small>
+                                <span class="badge bg-success" id="bestModelName">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Load model info
+    $.ajax({
+        url: '/api/model-info',
+        method: 'GET',
+        success: function(response) {
+            if (response.success) {
+                const info = response.model_info;
+                
+                // Update stats
+                const accuracy = Math.round((info.best_model?.accuracy || 0) * 100);
+                $('#dashModelAccuracy').text(accuracy + '%');
+                $('#dashTotalCareers').text(info.num_careers || '--');
+                $('#dashDatasetSize').text(info.dataset_size || '--');
+                $('#dashModelType').text(info.best_model?.name || '--');
+                
+                // Update model details
+                $('#projectName').text(info.project_name || '--');
+                $('#projectVersion').text(info.version || '--');
+                $('#trainingDateDash').text(info.training_date || '--');
+                $('#bestModelName').text(info.best_model?.name || '--');
+                
+                // Display careers
+                if (info.careers && info.careers.length > 0) {
+                    const careersList = $('#careersList');
+                    careersList.empty();
+                    
+                    info.careers.forEach(career => {
+                        const card = `
+                            <div class="col-md-6 col-lg-4">
+                                <div class="career-item card border-0 bg-light h-100">
+                                    <div class="card-body">
+                                        <i class="fas fa-briefcase text-primary mb-2"></i>
+                                        <h6 class="fw-bold mb-0">${career}</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        careersList.append(card);
+                    });
+                }
+            }
+        },
+        error: function() {
+            console.error('Failed to load model info');
+        }
+    });
+});
+</script>
+{% endblock %}

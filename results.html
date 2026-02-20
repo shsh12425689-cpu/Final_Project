@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+
+{% block title %}Career Recommendations - AI Career Guidance{% endblock %}
+
+{% block content %}
+<section class="results-section py-5">
+    <div class="container py-5">
+        <!-- Success Header -->
+        <div class="text-center mb-5 animate__animated animate__fadeInDown">
+            <div class="success-icon mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+            </div>
+            <h1 class="display-4 fw-bold mb-3">Your Career Recommendations</h1>
+            <p class="lead text-muted">
+                Based on our AI analysis of your profile
+            </p>
+        </div>
+
+        <div class="row">
+            <!-- Main Results -->
+            <div class="col-lg-8 mb-4">
+                <!-- Profile Completeness Card -->
+                <div class="card border-0 shadow-sm mb-4 animate__animated animate__fadeInLeft">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3">
+                            <i class="fas fa-user-check text-primary me-2"></i>
+                            Profile Analysis
+                        </h5>
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="mb-2">
+                                    <strong>Profile Completeness:</strong>
+                                    <span class="badge bg-success ms-2" id="profileStatus">Excellent</span>
+                                </div>
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" 
+                                         role="progressbar" 
+                                         id="profileProgress"
+                                         style="width: 0%">
+                                        <span id="profilePercentage">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mt-3 mt-md-0">
+                                <div class="model-accuracy">
+                                    <small class="text-muted d-block">Model Accuracy</small>
+                                    <h3 class="fw-bold text-primary mb-0" id="modelAccuracy">95%</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Prediction -->
+                <div class="card border-0 shadow-lg mb-4 top-prediction-card animate__animated animate__fadeInLeft">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="prediction-badge">
+                                <i class="fas fa-trophy text-warning"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0 ms-3">Best Career Match</h5>
+                        </div>
+                        <h2 class="display-6 fw-bold text-primary mb-3" id="topCareer">Loading...</h2>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="confidence-meter">
+                                    <small class="text-muted d-block mb-2">Confidence Score</small>
+                                    <div class="progress" style="height: 30px;">
+                                        <div class="progress-bar bg-success" 
+                                             role="progressbar" 
+                                             id="topConfidenceBar"
+                                             style="width: 0%">
+                                            <strong id="topConfidence">0%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                                <span class="badge bg-success p-3 fs-6" id="topConfidenceLevel">High Confidence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Recommendations -->
+                <div class="card border-0 shadow-sm mb-4 animate__animated animate__fadeInLeft">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-list-ol text-primary me-2"></i>
+                            All Career Recommendations
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush" id="recommendationsList">
+                            <!-- Recommendations will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Roadmap -->
+                <div class="card border-0 shadow-sm animate__animated animate__fadeInLeft">
+                    <div class="card-header bg-gradient-primary text-white py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-route me-2"></i>
+                            Career Roadmap
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="roadmap-section mb-4">
+                            <h6 class="fw-bold text-primary mb-3">
+                                <i class="fas fa-tools me-2"></i>Skills Needed
+                            </h6>
+                            <div id="skillsNeeded" class="d-flex flex-wrap gap-2">
+                                <!-- Skills badges will be inserted here -->
+                            </div>
+                        </div>
+
+                        <div class="roadmap-section mb-4">
+                            <h6 class="fw-bold text-success mb-3">
+                                <i class="fas fa-book me-2"></i>Recommended Courses
+                            </h6>
+                            <ul class="list-unstyled" id="coursesList">
+                                <!-- Courses will be inserted here -->
+                            </ul>
+                        </div>
+
+                        <div class="roadmap-section mb-4">
+                            <h6 class="fw-bold text-warning mb-3">
+                                <i class="fas fa-certificate me-2"></i>Certifications
+                            </h6>
+                            <ul class="list-unstyled" id="certificationsList">
+                                <!-- Certifications will be inserted here -->
+                            </ul>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <i class="fas fa-clock text-info me-2"></i>
+                                    <strong>Timeline:</strong>
+                                    <span id="timeline" class="ms-2">2-3 years</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-box">
+                                    <i class="fas fa-dollar-sign text-success me-2"></i>
+                                    <strong>Salary Range:</strong>
+                                    <span id="salaryRange" class="ms-2">$80K - $150K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Actions Card -->
+                <div class="card border-0 shadow-sm mb-4 animate__animated animate__fadeInRight">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Quick Actions</h6>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>Print Results
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="downloadResults()">
+                                <i class="fas fa-download me-2"></i>Download PDF
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="shareResults()">
+                                <i class="fas fa-share-alt me-2"></i>Share Results
+                            </button>
+                            <a href="{{ url_for('career_form') }}" class="btn btn-outline-info">
+                                <i class="fas fa-redo me-2"></i>New Assessment
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Info Card -->
+                <div class="card border-0 shadow-sm mb-4 animate__animated animate__fadeInRight">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-info-circle text-info me-2"></i>
+                            Model Information
+                        </h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <small class="text-muted">Model:</small>
+                                <strong class="ms-2" id="modelName">Random Forest</strong>
+                            </li>
+                            <li class="mb-2">
+                                <small class="text-muted">Accuracy:</small>
+                                <strong class="ms-2 text-success" id="modelAccuracyInfo">95%</strong>
+                            </li>
+                            <li class="mb-2">
+                                <small class="text-muted">Trained:</small>
+                                <strong class="ms-2" id="trainingDate">Dec 2025</strong>
+                            </li>
+                            <li>
+                                <small class="text-muted">Total Careers:</small>
+                                <strong class="ms-2" id="totalCareers">50+</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visualization Card -->
+                <div class="card border-0 shadow-sm animate__animated animate__fadeInRight">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Confidence Distribution</h6>
+                        <canvas id="confidenceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+$(document).ready(function() {
+    // Get results from sessionStorage or server
+    let results = sessionStorage.getItem('careerResults');
+    
+    if (results) {
+        results = JSON.parse(results);
+        displayResults(results);
+    } else {
+        // Fallback: try to get from Flask session
+        {% if results %}
+        results = {{ results | tojson }};
+        displayResults(results);
+        {% else %}
+        window.location.href = '/career-form';
+        {% endif %}
+    }
+    
+    function displayResults(data) {
+        if (!data.success) {
+            showError(data.error);
+            return;
+        }
+        
+        // Profile completeness
+        if (data.profile_completeness) {
+            const completeness = data.profile_completeness;
+            $('#profileProgress').css('width', completeness.percentage + '%');
+            $('#profilePercentage').text(completeness.percentage + '%');
+            $('#profileStatus').text(completeness.status)
+                .removeClass()
+                .addClass('badge bg-' + completeness.color + ' ms-2');
+        }
+        
+        // Model info
+        if (data.model_info) {
+            $('#modelAccuracy').text(Math.round(data.model_info.accuracy * 100) + '%');
+            $('#modelName').text(data.model_info.model_name);
+            $('#modelAccuracyInfo').text(Math.round(data.model_info.accuracy * 100) + '%');
+            $('#trainingDate').text(data.model_info.training_date);
+        }
+        
+        $('#totalCareers').text(data.total_careers || 'N/A');
+        
+        // Top prediction
+        if (data.recommendations && data.recommendations.length > 0) {
+            const topRec = data.recommendations[0];
+            $('#topCareer').text(topRec.career);
+            $('#topConfidence').text(topRec.confidence + '%');
+            $('#topConfidenceBar').css('width', topRec.confidence + '%');
+            $('#topConfidenceLevel').text(topRec.confidence_level + ' Confidence')
+                .removeClass()
+                .addClass('badge bg-' + topRec.color + ' p-3 fs-6');
+        }
+        
+        // All recommendations
+        const recList = $('#recommendationsList');
+        recList.empty();
+        
+        data.recommendations.forEach((rec, index) => {
+            const item = `
+                <div class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-primary rounded-circle me-3" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                                    ${rec.rank}
+                                </span>
+                                <h6 class="mb-0 fw-bold">${rec.career}</h6>
+                            </div>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-${rec.color}" 
+                                     role="progressbar" 
+                                     style="width: ${rec.confidence}%">
+                                    ${rec.confidence}%
+                                </div>
+                            </div>
+                        </div>
+                        <span class="badge bg-${rec.color} ms-3">${rec.confidence_level}</span>
+                    </div>
+                </div>
+            `;
+            recList.append(item);
+        });
+        
+        // Roadmap
+        if (data.roadmap) {
+            const roadmap = data.roadmap;
+            
+            // Skills
+            const skillsContainer = $('#skillsNeeded');
+            skillsContainer.empty();
+            roadmap.skills_needed.forEach(skill => {
+                skillsContainer.append(`<span class="badge bg-primary p-2">${skill}</span>`);
+            });
+            
+            // Courses
+            const coursesList = $('#coursesList');
+            coursesList.empty();
+            roadmap.courses.forEach(course => {
+                coursesList.append(`
+                    <li class="mb-2">
+                        <i class="fas fa-check-circle text-success me-2"></i>${course}
+                    </li>
+                `);
+            });
+            
+            // Certifications
+            const certsList = $('#certificationsList');
+            certsList.empty();
+            roadmap.certifications.forEach(cert => {
+                certsList.append(`
+                    <li class="mb-2">
+                        <i class="fas fa-award text-warning me-2"></i>${cert}
+                    </li>
+                `);
+            });
+            
+            $('#timeline').text(roadmap.timeline);
+            $('#salaryRange').text(roadmap.salary_range);
+        }
+        
+        // Create chart
+        createConfidenceChart(data.recommendations);
+    }
+    
+    function createConfidenceChart(recommendations) {
+        const ctx = document.getElementById('confidenceChart').getContext('2d');
+        const labels = recommendations.map(r => r.career.substring(0, 20) + '...');
+        const dataValues = recommendations.map(r => r.confidence);
+        const colors = recommendations.map(r => {
+            switch(r.color) {
+                case 'success': return 'rgba(40, 167, 69, 0.8)';
+                case 'warning': return 'rgba(255, 193, 7, 0.8)';
+                case 'info': return 'rgba(23, 162, 184, 0.8)';
+                default: return 'rgba(0, 123, 255, 0.8)';
+            }
+        });
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Confidence %',
+                    data: dataValues,
+                    backgroundColor: colors,
+                    borderColor: colors.map(c => c.replace('0.8', '1')),
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    function showError(message) {
+        const alert = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                ${message}
+            </div>
+        `;
+        $('.results-section .container').prepend(alert);
+    }
+});
+
+function downloadResults() {
+    alert('PDF download feature coming soon!');
+}
+
+function shareResults() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Career Recommendations',
+            text: 'Check out my AI-powered career recommendations!',
+            url: window.location.href
+        });
+    } else {
+        alert('Share feature not supported on this browser');
+    }
+}
+</script>
+{% endblock %}
